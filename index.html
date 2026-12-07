@@ -178,17 +178,6 @@
       font-weight: 700;
       margin-bottom: 10px;
     }
-    .check-btn {
-      background: #d97706;
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      margin-top: 6px;
-    }
 
     #declinedBox {
       display: none;
@@ -320,7 +309,6 @@
         <h3>আপনার অর্ডারটি Pending অবস্থায় আছে</h3>
         <p>পেমেন্ট যাচাই করা হচ্ছে। অ্যাডমিন Approve করলেই নিচে PDF ডাউনলোড বাটন চলে আসবে। পেজ রিলোড দিলেও আপনি এই অবস্থাতেই থাকবেন।</p>
         <div id="pendingOrderInfo" style="font-size:13px; color:#78350f; margin-bottom:8px;"></div>
-        <button type="button" class="check-btn" onclick="checkApprovalStatus()">স্ট্যাটাস রিফ্রেশ করুন</button>
       </div>
 
       <!-- Declined Box -->
@@ -349,13 +337,11 @@
     const TELEGRAM_CHAT_ID = "5641231557";
     const PDF_PRICE = "৯৯";
     const PDF_DRIVE_LINK = "https://drive.google.com/file/d/1xP9uhJ05niCmUoci0tMVk0UtJNMLL2bR/view?usp=drivesdk";
-    const STORAGE_KEY = "talha_english_vocab_order_v2";
+    const STORAGE_KEY = "talha_english_vocab_order_v3";
     // ===========================
 
     document.getElementById("displayPrice").textContent = PDF_PRICE;
     document.getElementById("pdfDownloadLink").href = PDF_DRIVE_LINK;
-
-    let pollInterval = null;
 
     function copyNumber() {
       const num = document.getElementById("payNumber").textContent;
@@ -380,7 +366,6 @@
 
     function resetOrder() {
       localStorage.removeItem(STORAGE_KEY);
-      if (pollInterval) clearInterval(pollInterval);
       document.getElementById("pendingBox").style.display = "none";
       document.getElementById("declinedBox").style.display = "none";
       document.getElementById("successBox").style.display = "none";
@@ -412,12 +397,10 @@
         pendingBox.style.display = "none";
         declinedBox.style.display = "none";
         successBox.style.display = "block";
-        if (pollInterval) clearInterval(pollInterval);
       } else if (order.status === "declined") {
         pendingBox.style.display = "none";
         successBox.style.display = "none";
         declinedBox.style.display = "block";
-        if (pollInterval) clearInterval(pollInterval);
       } else {
         successBox.style.display = "none";
         declinedBox.style.display = "none";
@@ -427,43 +410,10 @@
       }
     }
 
-    async function checkApprovalStatus() {
-      const order = getOrder();
-      if (!order || !order.orderId || order.status !== "pending") return;
-
-      try {
-        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getUpdates?limit=50`);
-        const data = await res.json();
-
-        if (data.ok && Array.isArray(data.result)) {
-          for (let i = data.result.length - 1; i >= 0; i--) {
-            const upd = data.result[i];
-            if (upd.callback_query && upd.callback_query.data) {
-              const cb = upd.callback_query.data;
-              if (cb === `approve_${order.orderId}`) {
-                order.status = "approved";
-                setOrder(order);
-                showCurrentState(order);
-                return;
-              }
-              if (cb === `decline_${order.orderId}`) {
-                order.status = "declined";
-                setOrder(order);
-                showCurrentState(order);
-                return;
-              }
-            }
-          }
-        }
-      } catch (e) {
-        // Silent fail
-      }
-    }
-
-    function beginPolling() {
-      if (pollInterval) clearInterval(pollInterval);
-      checkApprovalStatus();
-      pollInterval = setInterval(checkApprovalStatus, 4000);
+    function formatBDPhone(phone) {
+      const cleaned = phone.replace(/\D/g, "");
+      if (cleaned.startsWith("01")) return "88" + cleaned;
+      return cleaned;
     }
 
     document.getElementById("orderForm").addEventListener("submit", async function (e) {
@@ -472,12 +422,20 @@
       btn.disabled = true;
       btn.textContent = "অর্ডার পাঠানো হচ্ছে...";
 
-      const orderId = "ORD" + Date.now().toString().slice(-6);
+      const orderId = "ORD" + String(Math.floor(100000 + Math.random() * 900000));
       const name = document.getElementById("buyerName").value.trim();
       const phone = document.getElementById("buyerPhone").value.trim();
       const method = document.getElementById("payMethod").value;
       const sender = document.getElementById("senderNumber").value.trim();
       const trxId = document.getElementById("trxId").value.trim();
+
+      const waPhone = formatBDPhone(phone);
+      const approveMsg = encodeURIComponent(
+        `আসসালামু আলাইকুম ${name},\nআপনার অর্ডার (${orderId} | TrxID: ${trxId}) Approve হয়েছে। এখান থেকে PDF ডাউনলোড করুন:\n📥 ${PDF_DRIVE_LINK}`
+      );
+      const declineMsg = encodeURIComponent(
+        `আসসালামু আলাইকুম ${name},\nদুঃখিত, আপনার অর্ডার (${orderId} | TrxID: ${trxId}) Decline করা হয়েছে। সঠিক পেমেন্ট তথ্য দিয়ে আবার চেষ্টা করুন।`
+      );
 
       const message =
         `📚 *নতুন PDF অর্ডার এসেছে!*\n\n` +
@@ -502,8 +460,8 @@
             reply_markup: {
               inline_keyboard: [
                 [
-                  { text: "✅ Approve", callback_data: `approve_${orderId}` },
-                  { text: "❌ Decline", callback_data: `decline_${orderId}` }
+                  { text: "✅ Approve", url: `https://wa.me/${waPhone}?text=${approveMsg}` },
+                  { text: "❌ Decline", url: `https://wa.me/${waPhone}?text=${declineMsg}` }
                 ]
               ]
             }
@@ -521,7 +479,6 @@
         };
         setOrder(newOrder);
         showCurrentState(newOrder);
-        beginPolling();
       } catch (err) {
         alert("নেটওয়ার্ক সমস্যার কারণে অর্ডার পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।");
         btn.disabled = false;
@@ -533,9 +490,6 @@
       const savedOrder = getOrder();
       if (savedOrder && savedOrder.orderId) {
         showCurrentState(savedOrder);
-        if (savedOrder.status === "pending") {
-          beginPolling();
-        }
       }
     });
   </script>
