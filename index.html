@@ -156,32 +156,83 @@
     .submit-btn:hover { background: var(--primary-dark); }
     .submit-btn:disabled { background: #94a3b8; cursor: not-allowed; }
 
-    /* Status Boxes */
-    #statusBox { display: none; margin-top: 16px; }
-    .status-card { padding: 24px; border-radius: 16px; text-align: center; }
-    
-    /* Pending State */
-    .pending-card { background: #fffbeb; border: 1.5px solid #f59e0b; }
-    .pending-card h3 { color: #d97706; font-size: 22px; margin-bottom: 10px; }
-    .pending-card p { color: #b45309; font-size: 15px; }
+    /* Pending & Status Boxes */
+    #pendingBox {
+      display: none;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 16px;
+    }
+    #pendingBox h3 { color: #92400e; font-size: 20px; margin-bottom: 8px; }
+    #pendingBox p { color: #b45309; font-size: 15px; margin-bottom: 12px; }
+    .order-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #78350f;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .check-btn {
+      background: #d97706;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
 
-    /* Approved State */
-    .approved-card { background: #ecfdf5; border: 1.5px solid #10b981; }
-    .approved-card h3 { color: #065f46; font-size: 22px; margin-bottom: 10px; }
-    .approved-card p { color: #047857; font-size: 15px; margin-bottom: 16px; }
-    
+    #declinedBox {
+      display: none;
+      background: #fef2f2;
+      border: 1.5px solid #ef4444;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 16px;
+    }
+    #declinedBox h3 { color: #991b1b; font-size: 20px; margin-bottom: 8px; }
+    #declinedBox p { color: #b91c1c; font-size: 15px; margin-bottom: 14px; }
+    .retry-btn {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    #successBox {
+      display: none;
+      background: #ecfdf5;
+      border: 1.5px solid #10b981;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 16px;
+    }
+    #successBox h3 { color: #065f46; font-size: 20px; margin-bottom: 8px; }
+    #successBox p { color: #047857; font-size: 15px; margin-bottom: 14px; }
     .download-btn {
       display: inline-block;
       background: #059669;
       color: #fff;
       text-decoration: none;
-      padding: 14px 28px;
-      border-radius: 12px;
+      padding: 12px 22px;
+      border-radius: 10px;
       font-weight: 700;
-      font-size: 18px;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+      font-size: 16px;
     }
-    
     footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 24px; }
   </style>
 </head>
@@ -191,7 +242,7 @@
     <div class="hero">
       <div class="badge">স্পোকেন ইংলিশ মাস্টার গাইড • ২১ পৃষ্ঠার PDF</div>
       <h1>T@LHA'S English Vocabulary</h1>
-      <p>দৈনন্দিন জীবনের সবচেয়ে বেশি ব্যবহৃত ৫০০টি অপরিহার্য ইংরেজি শব্দ, বাংলা অর্থ ও বাস্তব কথোপকথনের সহজ উদাহরণসহ সংকলন。</p>
+      <p>দৈনন্দিন জীবনের সবচেয়ে বেশি ব্যবহৃত ৫০০টি অপরিহার্য ইংরেজি শব্দ, বাংলা অর্থ ও বাস্তব কথোপকথনের সহজ উদাহরণসহ সংকলন।</p>
       <div class="price-box">
         <span>মূল্য: <span id="displayPrice">৯৯</span> টাকা</span>
         <del>২৫০ টাকা</del>
@@ -202,8 +253,8 @@
     <div class="card">
       <h2>এই PDF গাইডটিতে যা যা থাকছে:</h2>
       <ul class="features">
-        <li><span class="check">✔</span> দৈনন্দিন কথোপকথনের ৫০০টি বাছাইকৃত গুরুত্বপূর্ণ ইংরেজি শব্দ።</li>
-        <li><span class="check">✔</span> প্রতিটি শব্দের স্পষ্ট বাংলা অর্থ ও সহজ ইংরেজি বাক্যে ব্যবহার።</li>
+        <li><span class="check">✔</span> দৈনন্দিন কথোপকথনের ৫০০টি বাছাইকৃত গুরুত্বপূর্ণ ইংরেজি শব্দ।</li>
+        <li><span class="check">✔</span> প্রতিটি শব্দের স্পষ্ট বাংলা অর্থ ও সহজ ইংরেজি বাক্যে ব্যবহার।</li>
         <li><span class="check">✔</span> দৈনন্দিন কাজ ও রুটিনসহ ৯টি বাস্তবভিত্তিক অধ্যায়ে সাজানো।</li>
         <li><span class="check">✔</span> মোবাইল, ট্যাব বা কম্পিউটারে পড়ার উপযোগী ঝকঝকে ২১ পৃষ্ঠার প্রিন্ট-রেডি PDF।</li>
       </ul>
@@ -224,7 +275,7 @@
         </div>
         <button type="button" class="copy-btn" onclick="copyNumber()">নম্বর কপি করুন</button>
       </div>
-      <p class="note">* উপরের নম্বরে বিকাশ, নগদ অথবা রকেট থেকে <strong>Send Money</strong> করে নিচের ফর্মটি পূরণ করুন。</p>
+      <p class="note">* উপরের নম্বরে বিকাশ, নগদ অথবা রকেট থেকে <strong>Send Money</strong> করে নিচের ফর্মটি পূরণ করুন।</p>
     </div>
 
     <!-- Order Form & Status -->
@@ -260,23 +311,30 @@
           <input type="text" id="trxId" placeholder="যেমন: BGH78K9L2P" required />
         </div>
 
-        <button type="submit" class="submit-btn" id="submitBtn">পেমেন্ট কনফার্ম ও PDF সংগ্রহ করুন</button>
+        <button type="submit" class="submit-btn" id="submitBtn">পেমেন্ট কনফার্ম ও অর্ডার করুন</button>
       </form>
 
-      <!-- Status Display Container -->
-      <div id="statusBox">
-        <!-- Pending State -->
-        <div id="pendingState" class="status-card pending-card" style="display: none;">
-          <h3>⏳ আপনার অর্ডারটি পর্যালোচনায় আছে।</h3>
-          <p>আপনার পেমেন্ট তথ্য সফলভাবে জমা দেওয়া হয়েছে। আমাদের টিম পেমেন্ট যাচাই করার পর এই পেজটি স্বয়ংক্রিয়ভাবে আপডেট হয়ে ডাউনলোড বাটন চলে আসবে。</p>
-        </div>
+      <!-- Pending Box -->
+      <div id="pendingBox">
+        <div class="order-badge">⏳ স্ট্যাটাস: Pending</div>
+        <h3>আপনার অর্ডারটি Pending অবস্থায় আছে</h3>
+        <p>পেমেন্ট যাচাই করা হচ্ছে। অ্যাডমিন Approve করলেই নিচে PDF ডাউনলোড বাটন চলে আসবে। পেজ রিলোড দিলেও আপনি এই অবস্থাতেই থাকবেন।</p>
+        <div id="pendingOrderInfo" style="font-size:13px; color:#78350f; margin-bottom:8px;"></div>
+        <button type="button" class="check-btn" onclick="checkApprovalStatus()">স্ট্যাটাস রিফ্রেশ করুন</button>
+      </div>
 
-        <!-- Approved State -->
-        <div id="approvedState" class="status-card approved-card" style="display: none;">
-          <h3>🎉 অভিনন্দন! আপনার পেমেন্ট সফলভাবে অনুমোদিত হয়েছে।</h3>
-          <p>নিচের বাটনে ক্লিক করে এখনই আপনার PDF গাইডটি ডাউনলোড করে নিন。</p>
-          <a id="pdfDownloadLink" href="#" target="_blank" class="download-btn">📥 PDF ডাউনলোড করুন</a>
-        </div>
+      <!-- Declined Box -->
+      <div id="declinedBox">
+        <h3>❌ অর্ডারটি Decline করা হয়েছে</h3>
+        <p>আপনার দেওয়া পেমেন্ট তথ্য বা TrxID যাচাই করা যায়নি। সঠিক তথ্য দিয়ে আবার চেষ্টা করুন।</p>
+        <button type="button" class="retry-btn" onclick="resetOrder()">আবার ফর্ম পূরণ করুন</button>
+      </div>
+
+      <!-- Approved & Download Box -->
+      <div id="successBox">
+        <h3>✅ অভিনন্দন! আপনার অর্ডার Approve হয়েছে।</h3>
+        <p>নিচের বাটনে ক্লিক করে এখনই আপনার PDF গাইডটি ডাউনলোড করে নিন। পেজ রিলোড দিলেও এই বাটনটি এখানেই থাকবে।</p>
+        <a id="pdfDownloadLink" href="#" target="_blank" class="download-btn">📥 PDF ডাউনলোড করুন</a>
       </div>
     </div>
 
@@ -285,37 +343,19 @@
     </footer>
   </div>
 
-  <!-- Firebase SDK (Compat version for direct HTML use) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
   <script>
-    // ====== আপনার Firebase কনফিগারেশন ======
-    const firebaseConfig = {
-      apiKey: "AIzaSyCOYEvEENrH3LZ2Zu8_2wgWxEtcSQo7eZM",
-      authDomain: "talha-vocabulary-orders.firebaseapp.com",
-      projectId: "talha-vocabulary-orders",
-      storageBucket: "talha-vocabulary-orders.firebasestorage.app",
-      messagingSenderId: "124987964059",
-      appId: "1:124987964059:web:a57dc1bf83f3161ba0e43e",
-      measurementId: "G-X95JB1YYHK"
-    };
-
-    // Firebase চালু করা (Initialize)
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
-
     // ====== কনফিগারেশন ======
     const BOT_TOKEN = "9152969131:AAEU-U77RZoELzBtEmuXbCD_SSSk4r7qfAE";
     const TELEGRAM_CHAT_ID = "5641231557";
-    const PDF_PRICE = "৯৯"; // বইয়ের মূল্য
+    const PDF_PRICE = "৯৯";
     const PDF_DRIVE_LINK = "https://drive.google.com/file/d/1xP9uhJ05niCmUoci0tMVk0UtJNMLL2bR/view?usp=drivesdk";
-    // ========================
+    const STORAGE_KEY = "talha_english_vocab_order_v2";
+    // ===========================
 
     document.getElementById("displayPrice").textContent = PDF_PRICE;
     document.getElementById("pdfDownloadLink").href = PDF_DRIVE_LINK;
 
-    let unsubscribeListener = null;
+    let pollInterval = null;
 
     function copyNumber() {
       const num = document.getElementById("payNumber").textContent;
@@ -326,52 +366,113 @@
       });
     }
 
-    // অর্ডার স্ট্যাটাস পর্যবেক্ষণ করার ফাংশন
-    function startRealtimeListener(orderId) {
-      if (unsubscribeListener) unsubscribeListener();
-
-      // ব্রাউজারে অর্ডার আইডি সেভ করে রাখা
-      sessionStorage.setItem("userOrderId", orderId);
-
-      const orderRef = db.collection("orders").doc(orderId);
-      unsubscribeListener = orderRef.onSnapshot((doc) => {
-        if (doc.exists) {
-          const data = doc.data();
-          const status = data.status;
-
-          const orderForm = document.getElementById("orderForm");
-          const statusBox = document.getElementById("statusBox");
-          const pendingState = document.getElementById("pendingState");
-          const approvedState = document.getElementById("approvedState");
-
-          orderForm.style.display = "none";
-          statusBox.style.display = "block";
-
-          if (status === "Approved") {
-            pendingState.style.display = "none";
-            approvedState.style.display = "block";
-          } else {
-            approvedState.style.display = "none";
-            pendingState.style.display = "block";
-          }
-        }
-      });
+    function getOrder() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY));
+      } catch (e) {
+        return null;
+      }
     }
 
-    // পেজ লোড হলে সংরক্ষিত অর্ডার আইডি চেক করা
-    window.addEventListener("DOMContentLoaded", () => {
-      const savedOrderId = sessionStorage.getItem("userOrderId");
-      if (savedOrderId) {
-        startRealtimeListener(savedOrderId);
+    function setOrder(orderObj) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(orderObj));
+    }
+
+    function resetOrder() {
+      localStorage.removeItem(STORAGE_KEY);
+      if (pollInterval) clearInterval(pollInterval);
+      document.getElementById("pendingBox").style.display = "none";
+      document.getElementById("declinedBox").style.display = "none";
+      document.getElementById("successBox").style.display = "none";
+      const form = document.getElementById("orderForm");
+      form.reset();
+      form.style.display = "block";
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = false;
+      btn.textContent = "পেমেন্ট কনফার্ম ও অর্ডার করুন";
+    }
+
+    function showCurrentState(order) {
+      const form = document.getElementById("orderForm");
+      const pendingBox = document.getElementById("pendingBox");
+      const declinedBox = document.getElementById("declinedBox");
+      const successBox = document.getElementById("successBox");
+
+      if (!order || !order.orderId) {
+        form.style.display = "block";
+        pendingBox.style.display = "none";
+        declinedBox.style.display = "none";
+        successBox.style.display = "none";
+        return;
       }
-    });
+
+      form.style.display = "none";
+
+      if (order.status === "approved") {
+        pendingBox.style.display = "none";
+        declinedBox.style.display = "none";
+        successBox.style.display = "block";
+        if (pollInterval) clearInterval(pollInterval);
+      } else if (order.status === "declined") {
+        pendingBox.style.display = "none";
+        successBox.style.display = "none";
+        declinedBox.style.display = "block";
+        if (pollInterval) clearInterval(pollInterval);
+      } else {
+        successBox.style.display = "none";
+        declinedBox.style.display = "none";
+        pendingBox.style.display = "block";
+        document.getElementById("pendingOrderInfo").textContent =
+          "অর্ডার ID: " + order.orderId + " | TrxID: " + order.trxId;
+      }
+    }
+
+    async function checkApprovalStatus() {
+      const order = getOrder();
+      if (!order || !order.orderId || order.status !== "pending") return;
+
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getUpdates?limit=50`);
+        const data = await res.json();
+
+        if (data.ok && Array.isArray(data.result)) {
+          for (let i = data.result.length - 1; i >= 0; i--) {
+            const upd = data.result[i];
+            if (upd.callback_query && upd.callback_query.data) {
+              const cb = upd.callback_query.data;
+              if (cb === `approve_${order.orderId}`) {
+                order.status = "approved";
+                setOrder(order);
+                showCurrentState(order);
+                return;
+              }
+              if (cb === `decline_${order.orderId}`) {
+                order.status = "declined";
+                setOrder(order);
+                showCurrentState(order);
+                return;
+              }
+            }
+          }
+        }
+      } catch (e) {
+        // Silent fail
+      }
+    }
+
+    function beginPolling() {
+      if (pollInterval) clearInterval(pollInterval);
+      checkApprovalStatus();
+      pollInterval = setInterval(checkApprovalStatus, 4000);
+    }
 
     document.getElementById("orderForm").addEventListener("submit", async function (e) {
       e.preventDefault();
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
-      btn.textContent = "অপেক্ষা করুন...";
+      btn.textContent = "অর্ডার পাঠানো হচ্ছে...";
 
+      const orderId = "ORD" + Date.now().toString().slice(-6);
       const name = document.getElementById("buyerName").value.trim();
       const phone = document.getElementById("buyerPhone").value.trim();
       const method = document.getElementById("payMethod").value;
@@ -380,49 +481,61 @@
 
       const message =
         `📚 *নতুন PDF অর্ডার এসেছে!*\n\n` +
+        `🆔 *অর্ডার ID:* \`${orderId}\`\n` +
         `📖 *বই:* T@LHA'S English Vocabulary\n` +
         `👤 *ক্রেতার নাম:* ${name}\n` +
         `📱 *WhatsApp/ফোন:* ${phone}\n` +
         `💳 *মাধ্যম:* ${method}\n` +
         `🔢 *প্রেরকের নম্বর:* ${sender}\n` +
         `🧾 *TrxID:* \`${trxId}\`\n` +
-        `💰 *মূল্য:* ${PDF_PRICE} টাকা`;
+        `💰 *মূল্য:* ${PDF_PRICE} টাকা\n\n` +
+        `👇 নিচের বাটন থেকে Approve বা Decline করুন:`;
 
       try {
-        // ১. Firebase Firestore ডাটাবেজে Pending স্ট্যাটাসে অর্ডার সেভ করা
-        const docRef = await db.collection("orders").add({
-          bookName: "T@LHA'S English Vocabulary",
-          buyerName: name,
-          buyerPhone: phone,
-          paymentMethod: method,
-          senderNumber: sender,
-          trxId: trxId,
-          price: PDF_PRICE,
-          status: "Pending",
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        const tgRes = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: message,
+            parse_mode: "Markdown",
+            reply_markup: {
+              inline_keyboard: [
+                [
+                  { text: "✅ Approve", callback_data: `approve_${orderId}` },
+                  { text: "❌ Decline", callback_data: `decline_${orderId}` }
+                ]
+              ]
+            }
+          })
         });
 
-        // ২. রিয়েল-টাইম লিসেনার চালু করা
-        startRealtimeListener(docRef.id);
-
-        // ৩. টেলিগ্রামে নোটিফিকেশন পাঠানো
-        if (TELEGRAM_CHAT_ID && TELEGRAM_CHAT_ID !== "YOUR_TELEGRAM_CHAT_ID") {
-          await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              chat_id: TELEGRAM_CHAT_ID,
-              text: message,
-              parse_mode: "Markdown"
-            })
-          });
+        if (!tgRes.ok) {
+          throw new Error("Telegram send error");
         }
 
+        const newOrder = {
+          orderId,
+          trxId,
+          status: "pending"
+        };
+        setOrder(newOrder);
+        showCurrentState(newOrder);
+        beginPolling();
       } catch (err) {
-        console.error("Error:", err);
-        alert("সমস্যা হয়েছে! অনুগ্রহ করে আবার চেষ্টা করুন।");
+        alert("নেটওয়ার্ক সমস্যার কারণে অর্ডার পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।");
         btn.disabled = false;
-        btn.textContent = "পেমেন্ট কনফার্ম ও PDF সংগ্রহ করুন";
+        btn.textContent = "পেমেন্ট কনফার্ম ও অর্ডার করুন";
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedOrder = getOrder();
+      if (savedOrder && savedOrder.orderId) {
+        showCurrentState(savedOrder);
+        if (savedOrder.status === "pending") {
+          beginPolling();
+        }
       }
     });
   </script>
